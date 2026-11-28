@@ -695,5 +695,8 @@ window.STOCK = [
   { codigo: "RC307", nombre: "Remerón Largo Malibu", categoria: "Remeras", precio: 28500, talles: ["Único"], nuevo: true, foto: "RC307.jpg",
     descripcion: "Remerón largo oversize gris efecto lavado, con estampa Malibu Beach en rosa y verde estilo universitario. Talle único." },
   { codigo: "RC308", nombre: "Remerón Rhude", categoria: "Remeras", precio: 24500, talles: ["Único"], nuevo: true, foto: "RC308.jpg",
-    descripcion: "Remerón negro de algodón con estampa Rhude Deo Juvante Monaco y escudos en rosa. Talle único." }
+    descripcion: "Remerón negro de algodón con estampa Rhude Deo Juvante Monaco y escudos en rosa. Talle único." },
+  { codigo: "RC309", nombre: "Short Lino Cintura Elástica", categoria: "Shorts", precio: 16000, talles: ["Único"], nuevo: true, foto: "RC309.jpg",
+    variantes: ["Beige", "Negro"],
+    descripcion: "Short de tela tipo lino con cintura elastizada fruncida, bolsillos al costado y pierna suelta. Fresco y cómodo. Disponible en beige y negro. Talle único, va hasta un 42." }
 ];
