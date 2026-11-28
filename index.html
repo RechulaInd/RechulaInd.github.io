@@ -305,7 +305,7 @@
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
 
-<script src="stock.js?v=20261128203709"></script>
+<script src="stock.js?v=20261128205216"></script>
 <script>
 /* ===== Medición: Google Analytics 4 + Píxel de Meta (los IDs se cargan en stock.js → CONFIG) ===== */
 (function(){
@@ -407,7 +407,7 @@
   const etq = bfOn ? "Black Friday" : "Efectivo o transferencia";
   const etqC = bfOn ? "black friday" : "efectivo / transf.";
   if (bfOn) document.body.classList.add("bf");
-  const cash = p => { let v = p.precio * (1 - pct(p)/100); if (C.redondeo>0) v = Math.floor(v/C.redondeo)*C.redondeo; return Math.round(v); };
+  const cash = p => { if (p.precioEspecial) return p.precioEspecial; let v = p.precio * (1 - pct(p)/100); if (C.redondeo>0) v = Math.floor(v/C.redondeo)*C.redondeo; return Math.round(v); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const T = window.track || function(){};
   const gaItem = (p,t,v) => ({item_id:p.codigo, item_name:p.nombre, item_category:p.categoria, item_variant:[t,v].filter(Boolean).join(" / ")||undefined, price:p.precio?cash(p):0, quantity:1});
@@ -506,7 +506,8 @@
         <div class="info">
           <div class="code">${esc(p.codigo)}</div>
           <div class="name">${esc(p.nombre)}</div>
-          ${p.precio?`<div class="p-list">Lista ${money(p.precio)}</div>
+          ${p.precioEspecial?`<div class="p-list">Precio especial</div>
+          <div class="p-cash">${money(p.precioEspecial)}<span>oferta</span></div>`:p.precio?`<div class="p-list">Lista ${money(p.precio)}</div>
           <div class="p-cash">${money(cash(p))}<span>${bfOn?`-${pct(p)}% BF`:etqC}</span></div>`:`<div class="p-cash consult">Consultá precio</div>`}
           <div class="sizes-mini">${p.talles[0]==="A consultar"?"Talles a consultar":(p.talles.length>1?"Talles":"Talle")+" "+p.talles.map(esc).join(" · ")}</div>
         </div>
@@ -534,7 +535,7 @@
     const txt = "Hola Re Chula! 👋 Me interesa:\n" + lines.join("\n") + "\n¿Está disponible?";
     return "https://wa.me/" + (C.whatsapp||"") + "?text=" + encodeURIComponent(txt);
   }
-  const line = (p,t,v) => !p.precio ? `• ${p.codigo} ${p.nombre}${v?` (${v})`:""} – ¿me pasan precio y talles disponibles?` : `• ${p.codigo} ${p.nombre}${v?` (${v})`:""} – talle ${t} – lista ${money(p.precio)} / ${bfOn?`Black Friday -${pct(p)}%`:"efectivo o transf."} ${money(cash(p))}`;
+  const line = (p,t,v) => !p.precio ? `• ${p.codigo} ${p.nombre}${v?` (${v})`:""} – ¿me pasan precio y talles disponibles?` : `• ${p.codigo} ${p.nombre}${v?` (${v})`:""} – talle ${t} – ${p.precioEspecial?`precio especial ${money(p.precioEspecial)}`:`lista ${money(p.precio)} / ${bfOn?`Black Friday -${pct(p)}%`:"efectivo o transf."} ${money(cash(p))}`}`;
 
   // Ventana
   const veil=$("veil"), sheet=$("sheet");
@@ -558,8 +559,8 @@
         ${p.descripcion?`<p style="color:var(--soft);font-size:14.5px;line-height:1.5;font-weight:300">${esc(p.descripcion)}</p>`:""}
         ${!p.precio?`<div class="prices"><div class="r"><span>Precio y talles</span><span class="big" style="font-size:16px">Consultanos por WhatsApp</span></div></div>`:""}
         <div class="prices" ${p.precio?"":'style="display:none"'}>
-          <div class="r"><span>Precio de lista</span><span>${money(p.precio)}</span></div>
-          <div class="r"><span>${etq} <i class="badge">${pct(p)}% OFF</i></span><span class="big">${money(cash(p))}</span></div>
+          ${p.precioEspecial?`<div class="r"><span>Precio especial <i class="badge">oferta</i></span><span class="big">${money(p.precioEspecial)}</span></div>`:`<div class="r"><span>Precio de lista</span><span>${money(p.precio)}</span></div>
+          <div class="r"><span>${etq} <i class="badge">${pct(p)}% OFF</i></span><span class="big">${money(cash(p))}</span></div>`}
           ${C.cuotas?`<div class="r cuotas"><span>o ${C.cuotas} cuotas sin interés de</span><span>${money(p.precio/C.cuotas)}</span></div>`:""}
         </div>
         ${p.variantes&&p.variantes.length?`<div class="lbl">Elegí tu estampa</div>
