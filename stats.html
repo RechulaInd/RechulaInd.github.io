@@ -49,7 +49,7 @@ async function getMany(keys, render){ keys=keys.filter(k=>!(k in fresh)); total+
 const v=k=>cache[k]||0;
 const bars=(el,list)=>{ list=list.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]); if(!list.length){ $(el).innerHTML='<div class="muted">Todavía sin datos.</div>'; return; }
   const m=list[0][1]; $(el).innerHTML=list.slice(0,15).map(([l,n])=>'<div class="row"><div class="lab" title="'+esc(l)+'">'+esc(l)+'</div><div class="bar"><i style="width:'+(n/m*100)+'%"></i></div><div class="num">'+n+'</div></div>').join(""); };
-const prodRow=(p,main,extra)=>'<div class="prod"><img src="fotos/'+esc(p.foto)+'" loading="lazy" alt=""><div><b>'+esc(p.codigo)+'</b> · '+esc(p.nombre)+'<br><small>'+esc(extra)+'</small></div><div class="n">'+main+'</div></div>';
+const prodRow=(p,main,extra)=>'<div class="prod"><img src="fotos/t/'+esc(p.foto)+'" loading="lazy" alt=""><div><b>'+esc(p.codigo)+'</b> · '+esc(p.nombre)+'<br><small>'+esc(extra)+'</small></div><div class="n">'+main+'</div></div>';
 (async()=>{
   const days=[]; for(let i=13;i>=0;i--){ const d=new Date(Date.now()-3*36e5-i*864e5).toISOString().slice(0,10); days.push(d); }
   const O=["instagram","tiktok","whatsapp","facebook","google","directo","otros"];

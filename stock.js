@@ -7,6 +7,7 @@ window.CONFIG = {
   linkDePago: false,      // true = muestra "Pagá con link de pago"
   // BLACK FRIDAY: se activa y desactiva solo según la fecha (hora Argentina)
   blackFriday: { desde: "2026-11-27", hasta: "2026-11-28", umbral: 30000, hastaUmbral: 25, masUmbral: 30 },
+  masPedidos: ["RC296", "RC055", "RC139", "RC297", "RC075", "RC104", "RC152", "RC179", "RC278", "RC039", "RC037", "RC293", "RC290"],  // "Lo más pedido": códigos que aparecen arriba de todo, en este orden
   redondeo: 0,            // 0 = sin redondeo (el precio con descuento queda exacto)
   whatsapp: "5493813341164",         // número con código de país, sin + ni espacios. Ej: 5493511234567
   tiktok: "rechula.ind",
@@ -685,13 +686,13 @@ window.STOCK = [
   { codigo: "RC303", nombre: "Remerón Retrato Vintage", categoria: "Remeras", precio: 23500, talles: ["Único"], nuevo: true, foto: "RC303.jpg",
     variantes: ["Gris topo", "Blanco", "Negro"],
     descripcion: "Remerón de algodón con estampa fotográfica vintage en blanco y negro. Disponible en gris topo, blanco y negro. Talle único." },
-  { codigo: "RC304", nombre: "Pantalón Palazzo Lino", categoria: "Pantalones", precio: 34500, talles: ["S", "M", "L"], nuevo: true, foto: "RC304.jpg",
+  { codigo: "RC304", nombre: "Pantalón Palazzo Lino", categoria: "Pantalones", precio: 34500, talles: ["S", "M"], nuevo: true, foto: "RC304.jpg",
     variantes: ["Marrón", "Negro"],
     fotosVariante: { "Marrón": "RC304.jpg", "Negro": "RC304-negro.jpg" },
-    descripcion: "Pantalón palazzo de lino con textura, cintura elastizada con botón, bolsillos al costado y piernas amplias. Disponible en marrón y negro. Talles S, M y L." },
+    descripcion: "Pantalón palazzo de lino con textura, cintura elastizada con botón, bolsillos al costado y piernas amplias. Disponible en marrón y negro. Talles S y M." },
   { codigo: "RC305", nombre: "Remerón Mai Rayas Rosa", categoria: "Remeras", precio: 24000, talles: ["Único"], nuevo: true, foto: "RC305.jpg",
-    variantes: ["Rosa y negro", "Rosa"],
-    descripcion: "Remerón a rayas con cuello celeste en contraste y bordado Mai Studios Co. en relieve. Dos versiones: rayas rosa y negro, o rosa tono sobre tono. Talle único." },
+    variantes: ["Rosa y negro"],
+    descripcion: "Remerón a rayas rosa y negro con cuello celeste en contraste y bordado Mai Studios Co. en relieve. Disponible en rayas rosa y negro (la rosa tono sobre tono de la foto está vendida). Talle único." },
   { codigo: "RC306", nombre: "Remerón Mai Rayas Amarillo", categoria: "Remeras", precio: 24000, talles: ["Único"], nuevo: true, foto: "RC306.jpg",
     descripcion: "Remerón a rayas amarillas, blancas y chocolate con cuello fucsia en contraste y bordado Mai Studios Co. Talle único." },
   { codigo: "RC307", nombre: "Remerón Largo Malibu", categoria: "Remeras", precio: 28500, talles: ["Único"], nuevo: true, foto: "RC307.jpg",
