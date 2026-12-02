@@ -262,6 +262,7 @@
   .lbd i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
   .lbd i.on{background:#fff}
   .lbt{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fff;font-size:12px;opacity:.75;pointer-events:none}
+  .searchtop{padding-bottom:0}
 </style>
 </head>
 <body>
@@ -290,6 +291,14 @@
   <a class="howlink" href="#como-comprar">▶ ¿Primera vez? Mirá cómo comprar</a>
 </section>
 
+<section class="filters searchtop">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscá tu prenda: short, blusa, encaje, leopardo…" autocomplete="off" enterkeyhint="search" aria-label="Buscar prendas">
+    <button id="qx" aria-label="Borrar búsqueda" hidden>×</button>
+  </div>
+</section>
+
 <section class="quick" aria-label="Categorías"><div class="qgrid" id="qcats"></div></section>
 
 <section class="top" id="top" hidden>
@@ -298,11 +307,6 @@
 </section>
 
 <section class="filters">
-  <div class="search">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Buscá tu prenda: short, blusa, encaje, leopardo…" autocomplete="off" enterkeyhint="search" aria-label="Buscar prendas">
-    <button id="qx" aria-label="Borrar búsqueda" hidden>×</button>
-  </div>
   <div class="row" id="cats"></div>
   <div class="fbar">
     <button class="fbtn" id="fbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtrar por talle<span class="fn" id="fn" hidden></span></button>
@@ -371,7 +375,7 @@
 <div class="selbar" id="selbar" role="region" aria-label="Mi selección"><button id="selOpen">Mi selección (<b id="selN">0</b>)</button><a id="selSend" href="#" target="_blank" rel="noopener" data-trk="1"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar por WhatsApp</a></div>
 <div class="lb" id="lb" hidden><button class="lbx" id="lbx" aria-label="Cerrar fotos">×</button><div class="lbt" id="lbt">Tocá la foto para hacer zoom</div><div class="lbs" id="lbs"></div><div class="lbd" id="lbd"></div></div>
 
-<script src="stock.js?v=20261202204801"></script>
+<script src="stock.js?v=20261202210441"></script>
 <script>
 /* ===== Medición: Google Analytics 4 + Píxel de Meta (los IDs se cargan en stock.js → CONFIG) ===== */
 (function(){
@@ -548,7 +552,7 @@
   const setMenu = open => { $("menu").hidden = !open; $("burger").classList.toggle("open",open); $("burger").setAttribute("aria-expanded",open); if(open) drawMenu(); };
   $("burger").onclick = e => { e.stopPropagation(); setMenu($("menu").hidden); };
   $("menuList").onclick = e => { const b=e.target.closest("[data-m]"); if(!b) return; fCat=b.dataset.m; drawFilters(); drawGrid(); setMenu(false);
-    const top = document.querySelector(".filters").getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({top, behavior:"smooth"}); };
+    const top = document.querySelector(".filters:not(.searchtop)").getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({top, behavior:"smooth"}); };
   document.addEventListener("click", e => { if(!$("menu").hidden && !e.target.closest("#menu")) setMenu(false); });
   document.addEventListener("keydown", e => { if(e.key==="Escape") setMenu(false); });
   $("sizes").onclick = e => { const b=e.target.closest("[data-s]"); if(!b) return; const s=b.dataset.s; fSizes.has(s)?fSizes.delete(s):fSizes.add(s); drawFilters(); drawGrid(); };
@@ -592,7 +596,7 @@
       + `<button class="qb talle ${fSizes.size?"on":""}" data-talle="1">Mi talle<small>${(fSizes.size?[...fSizes]:savedT).slice(0,2).join(" · ")||"elegir"}</small></button>`;
     $("qcats").style.gridTemplateColumns = `repeat(${QC.length+1},1fr)`;
   }
-  const toGrid = () => { const top = document.querySelector(".filters").getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top, behavior:"smooth"}); };
+  const toGrid = () => { const top = document.querySelector(".filters:not(.searchtop)").getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top, behavior:"smooth"}); };
   $("qcats").onclick = e => {
     const b = e.target.closest("button"); if(!b) return;
     if (b.dataset.talle && !fSizes.size && savedT.length) { savedT.forEach(s=>fSizes.add(s)); drawFilters(); drawGrid(); toGrid(); toast("Mostrando tu talle: "+savedT.join(" · ")); return; }
@@ -612,9 +616,9 @@
   const HAY = new Map();
   const hay = p => { if(!HAY.has(p)){ let t=norm([p.nombre,p.categoria,p.descripcion,p.codigo,(p.variantes||[]).join(" "),p.talles.join(" ")].join(" ")); const extra=Object.entries(SIN).filter(([k])=>t.includes(k)).map(([,v])=>v).join(" "); HAY.set(p,t+" "+norm(extra)); } return HAY.get(p); };
   let qs; $("q").addEventListener("input", () => { clearTimeout(qs); const v=$("q").value.trim(); if(v.length>=3) qs=setTimeout(()=>T("search","Search",{ga:{search_term:v},meta:{search_string:v}}),1500); });
-  let qt; $("q").addEventListener("input", () => { $("qx").hidden = !$("q").value; clearTimeout(qt); qt=setTimeout(()=>{ if($("q").value && fCat!=="Todo"){ fCat="Todo"; drawFilters(); } drawGrid(); },150); });
+  let qt; $("q").addEventListener("input", () => { $("qx").hidden = !$("q").value; if ((C.masPedidos||[]).length) $("top").hidden = !!$("q").value.trim() || !$("trow").children.length; clearTimeout(qt); qt=setTimeout(()=>{ if($("q").value && fCat!=="Todo"){ fCat="Todo"; drawFilters(); } drawGrid(); },150); });
   $("q").addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); $("q").blur(); document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"}); } });
-  $("qx").onclick = () => { $("q").value=""; $("qx").hidden=true; drawGrid(); $("q").focus(); };
+  $("qx").onclick = () => { $("q").value=""; $("qx").hidden=true; if ($("trow").children.length) $("top").hidden=false; drawGrid(); $("q").focus(); };
   $("grid").onclick = e => { const b=e.target.closest("[data-k]"); if(b) openItem(b.dataset.k); };
 
   // Bolsa

@@ -7,7 +7,7 @@ window.CONFIG = {
   linkDePago: false,      // true = muestra "Pagá con link de pago"
   // BLACK FRIDAY: se activa y desactiva solo según la fecha (hora Argentina)
   blackFriday: { desde: "2026-11-27", hasta: "2026-11-28", umbral: 30000, hastaUmbral: 25, masUmbral: 30 },
-  masPedidos: ["RC296", "RC055", "RC139", "RC297", "RC075", "RC104", "RC152", "RC179", "RC278", "RC039", "RC037", "RC293", "RC290"],  // "Lo más pedido": códigos que aparecen arriba de todo, en este orden
+  masPedidos: ["RC055", "RC139", "RC297", "RC075", "RC104", "RC152", "RC179", "RC278", "RC039", "RC037", "RC293", "RC290"],  // "Lo más pedido": códigos que aparecen arriba de todo, en este orden
   redondeo: 0,            // 0 = sin redondeo (el precio con descuento queda exacto)
   whatsapp: "5493813341164",         // número con código de país, sin + ni espacios. Ej: 5493511234567
   tiktok: "rechula.ind",
@@ -234,8 +234,8 @@ window.STOCK = [
   { codigo: "RC111", nombre: "Remerón Sardinas", categoria: "Remeras", precio: 29500, talles: ["Único"], nuevo: true, foto: "RC111.jpg",
     descripcion: "Remerón chocolate de algodón, calce amplio, con cuello amarillo en contraste y estampa retro de sardinas, limones y cerezas. Talle único." },
   { codigo: "RC112", nombre: "Remerón Secreto", categoria: "Remeras", precio: 16500, talles: ["Único"], nuevo: true, foto: "RC112.jpg",
-    variantes: ["Crudo", "Camel", "Negro"],
-    descripcion: "Remerón oversize de algodón con estampa fotográfica en blanco y negro de una chica con gorra y mitones rosas. Talle único." },
+    variantes: ["Crudo", "Camel"],
+    descripcion: "Remerón oversize de algodón con estampa fotográfica en blanco y negro de una chica con gorra y mitones rosas. Disponible en crudo y camel (el negro está agotado). Talle único." },
   { codigo: "RC113", nombre: "Remera Magnolias", categoria: "Remeras", precio: 29500, talles: ["L"], nuevo: true, foto: "RC113.jpg",
     descripcion: "Remera crudo de algodón con cuello rayado verde oliva y estampa de magnolias en bordó, naranja y crudo con letras plateadas." },
   { codigo: "RC114", nombre: "Remera Boxy Fashion", categoria: "Remeras", precio: 16500, talles: ["Único"], nuevo: true, foto: "RC114.jpg",
@@ -251,8 +251,8 @@ window.STOCK = [
   { codigo: "RC118", nombre: "Musculosa Aro Plateado", categoria: "Tops", precio: 22500, talles: ["Único"], nuevo: true, foto: "RC118.jpg",
     descripcion: "Musculosa entallada de tela suave con escote redondo y detalle de aro metálico plateado en el hombro. Disponible solo en beige (la segunda de la foto). Talle único." },
   { codigo: "RC119", nombre: "Remera Puntilla", categoria: "Remeras", precio: 17500, talles: ["Único"], nuevo: true, foto: "RC119.jpg",
-    variantes: ["Negro", "Chocolate"],
-    descripcion: "Remera de algodón con cuello redondo, manga corta y ruedo de encaje al tono. Disponible en negro y chocolate (la blanca de la foto está agotada). Talle único." },
+    variantes: ["Negro", "Chocolate", "Blanco"],
+    descripcion: "Remera de algodón con cuello redondo, manga corta y ruedo de encaje al tono. Disponible en negro, chocolate y blanco. Talle único." },
   { codigo: "RC120", nombre: "Pantalón Bordado Cacao", categoria: "Pantalones", precio: 47500, talles: ["36","38"], nuevo: true, foto: "RC120.jpg",
     descripcion: "Pantalón ancho chocolate con bordado de flores al tono en todo el largo, cintura elastizada y piernas amplias. Cómodo y elegante." },
   { codigo: "RC121", nombre: "Top Encaje Rosas", categoria: "Tops", precio: 19500, talles: ["Único"], nuevo: true, foto: "RC121.jpg",
@@ -399,9 +399,9 @@ window.STOCK = [
     variantes: ["Chocolate", "Negro"],
     descripcion: "Musculosa de morley con breteles anchos, escote redondo y puntilla de encaje negra en el escote. Talle único." },
   { codigo: "RC180", nombre: "Remera Escote V Acanalada", categoria: "Remeras", precio: 12000, talles: ["S"], nuevo: true, foto: "RC180.jpg",
-    variantes: ["Chocolate", "Negro"],
-    descripcion: "Remera entallada de morley acanalado, escote en V y manga corta. Un básico que combina con todo. Disponible en chocolate y negro. Talle S." },
-  { codigo: "RC181", nombre: "Remera Escote V Lisa", categoria: "Remeras", precio: 12000, talles: ["S/M"], nuevo: true, foto: "RC181.jpg",
+    variantes: ["Chocolate", "Negro", "Blanco"],
+    descripcion: "Remera entallada de morley acanalado, escote en V y manga corta. Un básico que combina con todo. Disponible en chocolate, negro y blanco. Talle S." },
+  { codigo: "RC181", nombre: "Remera Escote V Lisa", categoria: "Remeras", precio: 12000, talles: ["S/M"], nuevo: true, oculto: true, foto: "RC181.jpg",
     variantes: ["Negro", "Blanco", "Chocolate"],
     descripcion: "Remera entallada de algodón liso, escote en V y manga corta. Disponible en negro, blanco y chocolate. Talle S/M." },
   { codigo: "RC182", nombre: "Musculosa Escote V", categoria: "Tops", precio: 13500, talles: ["M"], nuevo: true, foto: "RC182.jpg",
@@ -667,7 +667,7 @@ window.STOCK = [
     descripcion: "Body negro sin mangas de tela suave y elastizada, con escote redondo, sisas americanas y broche abajo. Un básico infaltable. Talle M." },
   { codigo: "RC295", nombre: "Corset Encaje Blanco", categoria: "Tops", precio: 42000, talles: ["90"], nuevo: true, agotado: true, foto: "RC295.jpg",
     descripcion: "Corset blanco de encaje floral con copas armadas, ballenas marcadas, cierre de ganchos al frente y breteles regulables. Talle 90." },
-  { codigo: "RC296", nombre: "Remerón Ruedo Encaje", categoria: "Remeras", precio: 19000, talles: ["Único"], nuevo: true, foto: "RC296.jpg",
+  { codigo: "RC296", nombre: "Remerón Ruedo Encaje", categoria: "Remeras", precio: 19000, talles: ["Único"], nuevo: true, agotado: true, foto: "RC296.jpg",
     variantes: ["Negro", "Chocolate"],
     fotosVariante: { "Negro": "RC296-negro.jpg" },
     descripcion: "Remerón amplio de algodón, cuello redondo y manga corta, con ruedo de encaje al tono. Disponible en negro y chocolate. Talle único." },
