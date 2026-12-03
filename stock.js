@@ -332,7 +332,7 @@ window.STOCK = [
     descripcion: "Remera beige de tela texturizada con franjas de puntilla calada, cuello redondo y manga corta. Disponible solo en beige (la de adelante en la foto). Talle único." },
   { codigo: "RC149", nombre: "Musculosa Tul Encaje", categoria: "Tops", precio: 21000, talles: ["Único"], nuevo: true, foto: "RC149.jpg",
     descripcion: "Musculosa blanca de tul transparente con encaje de flores, escote redondo y calce entallado. Ideal con un top o bralette debajo. Disponible solo en blanco. Talle único." },
-  { codigo: "RC150", nombre: "Chaleco Napoleón", categoria: "Chalecos", precio: 45000, talles: ["M", "L", "XL", "XXL"], nuevo: true, foto: "RC150.jpg",
+  { codigo: "RC150", nombre: "Chaleco Napoleón", categoria: "Chalecos", precio: 54000, talles: ["M", "L", "XL", "XXL"], nuevo: true, foto: "RC150.jpg",
     variantes: ["Negro", "Marrón", "Crudo"],
     descripcion: "Chaleco entallado estilo militar con cuello mao, cierre al frente, tiras con botones dorados y peplum. Negro en talle XXL, marrón en talles M y XL, crudo en talles L y XL." },
   { codigo: "RC151", nombre: "Camisola Noche Encaje", categoria: "Blusas", precio: 45000, talles: ["Único"], nuevo: true, foto: "RC151.jpg",
