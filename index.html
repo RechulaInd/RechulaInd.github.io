@@ -796,6 +796,8 @@
   let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1800); }
 
   drawFilters(); drawGrid();
+  // Link directo a una prenda (lo usa el catálogo de WhatsApp): rechulaind.github.io/?p=RC029
+  try { const q = new URLSearchParams(location.search).get("p"); if (q) openItem(q.trim().toUpperCase()); } catch(e){}
 })();
 </script>
 </body>

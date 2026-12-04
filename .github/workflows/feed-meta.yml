@@ -1,0 +1,30 @@
+name: Catálogo de WhatsApp (feed de Meta)
+
+# Cada vez que se actualiza stock.js, se regenera feed-meta.csv solo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - stock.js
+      - scripts/generar-feed.js
+      - .github/workflows/feed-meta.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/generar-feed.js
+      - name: Guardar feed-meta.csv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add feed-meta.csv
+          git diff --cached --quiet || (git commit -m "Actualiza feed del catálogo de WhatsApp" && git push)
