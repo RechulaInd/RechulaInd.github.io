@@ -332,9 +332,9 @@ window.STOCK = [
     descripcion: "Remera beige de tela texturizada con franjas de puntilla calada, cuello redondo y manga corta. Disponible solo en beige (la de adelante en la foto). Talle único." },
   { codigo: "RC149", nombre: "Musculosa Tul Encaje", categoria: "Tops", precio: 21000, talles: ["Único"], nuevo: true, foto: "RC149.jpg",
     descripcion: "Musculosa blanca de tul transparente con encaje de flores, escote redondo y calce entallado. Ideal con un top o bralette debajo. Disponible solo en blanco. Talle único." },
-  { codigo: "RC150", nombre: "Chaleco Napoleón", categoria: "Chalecos", precio: 54000, talles: ["M", "L", "XL", "XXL"], nuevo: true, foto: "RC150.jpg",
-    variantes: ["Negro", "Marrón", "Crudo"],
-    descripcion: "Chaleco entallado estilo militar con cuello mao, cierre al frente, tiras con botones dorados y peplum. Negro en talle XXL, marrón en talles M y XL, crudo en talles L y XL." },
+  { codigo: "RC150", nombre: "Chaleco Napoleón", categoria: "Chalecos", precio: 54000, talles: ["M", "L", "XL"], nuevo: true, foto: "RC150.jpg",
+    variantes: ["Marrón", "Crudo"],
+    descripcion: "Chaleco entallado estilo militar con cuello mao, cierre al frente, tiras con botones dorados y peplum. Marrón en talles M y XL, crudo en talles L y XL (el negro de la foto está agotado)." },
   { codigo: "RC151", nombre: "Camisola Noche Encaje", categoria: "Blusas", precio: 45000, talles: ["Único"], nuevo: true, foto: "RC151.jpg",
     descripcion: "Camisola negra de breteles finos dobles, escote cruzado con puntilla calada, peplum asimétrico y ruedo de encaje bordado en punta. Talle único." },
   { codigo: "RC152", nombre: "Musculosa Básica Tiritas", categoria: "Tops", precio: 14500, talles: ["Único"], nuevo: true, foto: "RC152.jpg",
@@ -800,5 +800,11 @@ window.STOCK = [
     descripcion: "Short de jean negro tiro bajo, cinco bolsillos y terminación prolija. Talles 36, 40 y 42." },
   { codigo: "RC352", nombre: "Short Cuero Cierres Hebillas", categoria: "Shorts", precio: 32500, talles: ["2"], nuevo: true, foto: "RC352.jpg",
     fotosExtra: ["RC352-atras.jpg"],
-    descripcion: "Short de cuero ecológico negro con bolsillos, cierres metálicos y tiras con hebilla a los costados. Talle 2." }
+    descripcion: "Short de cuero ecológico negro con bolsillos, cierres metálicos y tiras con hebilla a los costados. Talle 2." },
+  { codigo: "RC353", nombre: "Camisa Japonesa Bordada", categoria: "Blusas", precio: 42000, talles: ["M", "L", "XL"], nuevo: true, foto: "RC353.jpg",
+    variantes: ["Chocolate", "Blanco"],
+    descripcion: "Camisa sin mangas estilo japonés de algodón con bordado calado de flores en relieve, cuello mao y botones de alamar trenzados. Chocolate en talle M, blanca en talles M, L y XL." },
+  { codigo: "RC354", nombre: "Top Lunares Volados Broche", categoria: "Tops", precio: 31500, talles: ["M", "L", "XL"], nuevo: true, foto: "RC354.jpg",
+    variantes: ["Marrón", "Visón", "Crudo"],
+    descripcion: "Top a lunares de breteles finos regulables, con broche dorado al frente, volados en capas y elástico en la espalda. Marrón en talles M y XL, visón en talle L, crudo en talle L." }
 ];
