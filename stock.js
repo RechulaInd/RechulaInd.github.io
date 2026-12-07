@@ -896,5 +896,7 @@ window.STOCK = [
   { codigo: "RC389", nombre: "Top Volados Marfil", categoria: "Tops", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC389.jpg",
     descripcion: "Top marfil de breteles regulables con puntilla calada en el escote y volados en cascada al frente." },
   { codigo: "RC390", nombre: "Top Encaje Peplum Negro", categoria: "Tops", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC390.jpg",
-    descripcion: "Top negro de breteles finos con cuerpo de encaje floral y peplum de tela lisa." }
+    descripcion: "Top negro de breteles finos con cuerpo de encaje floral y peplum de tela lisa." },
+  { codigo: "RC391", nombre: "Vestido Largo Satén Blanco", categoria: "Vestidos", precio: 49500, talles: ["M"], nuevo: true, foto: "RC391.jpg",
+    descripcion: "Vestido largo blanco de satén con caída, escote drapeado cuello volcado y breteles finos. Entallado al cuerpo. Talle M." }
 ];
