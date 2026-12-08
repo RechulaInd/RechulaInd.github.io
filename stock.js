@@ -910,4 +910,6 @@ window.STOCK = [
     descripcion: "Short blanco de gabardina, tiro medio, cinco bolsillos y ruedo doblado. Un básico para todo el verano. Talles 36 al 42." },
   { codigo: "RC395", nombre: "Jean Wide Leg Blanco", categoria: "Pantalones", precio: 50000, talles: ["36", "38", "44", "46"], nuevo: true, foto: "RC395.jpg",
     descripcion: "Jean blanco wide leg de tiro alto, cinco bolsillos y costuras en contraste. Pierna súper amplia y largo total. Talles 36, 38, 44 y 46." },
+  { codigo: "RC396", nombre: "Jean Wide Leg Animal Print Aqua", categoria: "Pantalones", precio: 47000, talles: ["36", "38", "40", "42", "44", "46"], nuevo: true, foto: "RC396.jpg",
+    descripcion: "Jean wide leg de tiro alto con estampa animal print en tonos aqua, blanco y gris. Cinco bolsillos y pierna súper amplia. Talles 36 al 46." },
 ];
