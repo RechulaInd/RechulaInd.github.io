@@ -908,4 +908,6 @@ window.STOCK = [
   { codigo: "RC394", nombre: "Short Gabardina Blanco Tiro Medio", categoria: "Shorts", precio: 33000, talles: ["36", "38", "40", "42"], nuevo: true, foto: "RC394.jpg",
     fotosExtra: ["RC394-atras.jpg"],
     descripcion: "Short blanco de gabardina, tiro medio, cinco bolsillos y ruedo doblado. Un básico para todo el verano. Talles 36 al 42." },
+  { codigo: "RC395", nombre: "Jean Wide Leg Blanco", categoria: "Pantalones", precio: 50000, talles: ["36", "38", "44", "46"], nuevo: true, foto: "RC395.jpg",
+    descripcion: "Jean blanco wide leg de tiro alto, cinco bolsillos y costuras en contraste. Pierna súper amplia y largo total. Talles 36, 38, 44 y 46." },
 ];
