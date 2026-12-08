@@ -912,4 +912,12 @@ window.STOCK = [
     descripcion: "Jean blanco wide leg de tiro alto, cinco bolsillos y costuras en contraste. Pierna súper amplia y largo total. Talles 36, 38, 44 y 46." },
   { codigo: "RC396", nombre: "Jean Wide Leg Animal Print Aqua", categoria: "Pantalones", precio: 47000, talles: ["36", "38", "40", "42", "44", "46"], nuevo: true, foto: "RC396.jpg",
     descripcion: "Jean wide leg de tiro alto con estampa animal print en tonos aqua, blanco y gris. Cinco bolsillos y pierna súper amplia. Talles 36 al 46." },
+  { codigo: "RC397", nombre: "Remera Rayada Corazón", categoria: "Remeras", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC397.jpg",
+    descripcion: "Remera de algodón a rayas chocolate y crudo con cuello en contraste y estampa de corazón rojo con frase al frente. Calce entallado, manga corta." },
+  { codigo: "RC398", nombre: "Remera Básica Entallada", categoria: "Remeras", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC398.jpg",
+    variantes: ["Bordó", "Chocolate", "Negro"],
+    descripcion: "Remera básica de modal con cuello redondo, manga corta y calce entallado. Suave y con buena caída. Disponible en bordó, chocolate y negro." },
+  { codigo: "RC399", nombre: "Musculosa Escote Cuadrado Breteles Anchos", categoria: "Tops", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC399.jpg",
+    variantes: ["Blanco", "Óxido", "Chocolate"],
+    descripcion: "Musculosa elastizada con escote cuadrado, breteles anchos y calce al cuerpo. Un básico que combina con todo. Disponible en blanco, óxido y chocolate." },
 ];
