@@ -4,6 +4,7 @@ import {
   AbsoluteFill,
   Composition,
   Easing,
+  Img,
   interpolate,
   OffthreadVideo,
   Sequence,
@@ -114,7 +115,10 @@ const shots: Shot[] = [
   },
 ];
 
-const TOTAL = 836;
+const VIDEO_END = 836;
+const END_CARD = 105; // 3.5 s
+const FADE = 8;
+const TOTAL = VIDEO_END + END_CARD;
 
 export const MusculosasComposition = () => (
   <Composition
@@ -285,6 +289,81 @@ const ProductText: React.FC<{ p: Product }> = ({ p }) => {
   );
 };
 
+// Closing card: logo + store address.
+export const EndCard: React.FC = () => {
+  const frame = useCurrentFrame();
+  const fade = interpolate(frame, [0, FADE], [0, 1], {
+    extrapolateRight: "clamp",
+  });
+  const logo = usePop(FADE - 2);
+  const l1 = usePop(FADE + 8);
+  const l2 = usePop(FADE + 13);
+  const l3 = usePop(FADE + 18);
+  const line = (s: number): React.CSSProperties => ({
+    opacity: s,
+    transform: `translateY(${(1 - s) * 30}px)`,
+  });
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#F6F1EA",
+        opacity: fade,
+        alignItems: "center",
+        justifyContent: "center",
+        color: "#1E1A17",
+        textAlign: "center",
+      }}
+    >
+      <Img
+        src={staticFile("logo-rechula.png")}
+        style={{
+          width: 560,
+          height: 560,
+          transform: `scale(${0.85 + 0.15 * logo})`,
+          opacity: logo,
+        }}
+      />
+      <div
+        style={{
+          ...line(l1),
+          marginTop: 90,
+          fontFamily: anton,
+          fontSize: 64,
+          letterSpacing: 6,
+          textTransform: "uppercase",
+        }}
+      >
+        Te esperamos en
+      </div>
+      <div
+        style={{
+          ...line(l2),
+          marginTop: 18,
+          fontFamily: anton,
+          fontSize: 96,
+          lineHeight: 1.05,
+          textTransform: "uppercase",
+        }}
+      >
+        <span style={{ fontFamily: EMOJI }}>📍</span>Camino de Sirga 1452
+      </div>
+      <div
+        style={{
+          ...line(l3),
+          marginTop: 22,
+          fontFamily: "Helvetica, Arial, sans-serif",
+          fontSize: 54,
+          lineHeight: 1.35,
+        }}
+      >
+        Local 9 · Galería Quara
+        <br />
+        Yerba Buena
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Musculosas: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
     {shots.map((s, i) => (
@@ -297,7 +376,7 @@ export const Musculosas: React.FC = () => (
         <ShotView shot={s} cut={i > 0} />
       </Sequence>
     ))}
-    <Sequence  durationInFrames={products[0].to}>
+    <Sequence durationInFrames={products[0].to}>
       <Header />
     </Sequence>
     {products.map((p) => (
@@ -305,5 +384,8 @@ export const Musculosas: React.FC = () => (
         <ProductText p={p} />
       </Sequence>
     ))}
+    <Sequence from={VIDEO_END - FADE} durationInFrames={END_CARD + FADE}>
+      <EndCard />
+    </Sequence>
   </AbsoluteFill>
 );
