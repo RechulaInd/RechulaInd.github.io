@@ -290,7 +290,7 @@ const ProductText: React.FC<{ p: Product }> = ({ p }) => {
 };
 
 // Closing card: logo + store address.
-export const EndCard: React.FC = () => {
+export const EndCard: React.FC<{ url?: string }> = ({ url }) => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, FADE], [0, 1], {
     extrapolateRight: "clamp",
@@ -299,6 +299,7 @@ export const EndCard: React.FC = () => {
   const l1 = usePop(FADE + 8);
   const l2 = usePop(FADE + 13);
   const l3 = usePop(FADE + 18);
+  const l4 = usePop(FADE + 26);
   const line = (s: number): React.CSSProperties => ({
     opacity: s,
     transform: `translateY(${(1 - s) * 30}px)`,
@@ -360,6 +361,23 @@ export const EndCard: React.FC = () => {
         <br />
         Yerba Buena
       </div>
+      {url ? (
+        <div
+          style={{
+            ...line(l4),
+            marginTop: 56,
+            fontFamily: "Helvetica, Arial, sans-serif",
+            fontWeight: 700,
+            fontSize: 52,
+            color: "#F6F1EA",
+            background: "#1E1A17",
+            padding: "16px 40px",
+            borderRadius: 999,
+          }}
+        >
+          🛍️ {url}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
