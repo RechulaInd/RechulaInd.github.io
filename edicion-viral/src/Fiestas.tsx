@@ -14,8 +14,8 @@ import {
 } from "remotion";
 
 // Same type and colours as the website (index.html :root).
-const SERIF = "Playfair Display";
-const SANS = "Montserrat";
+export const SERIF = "Playfair Display";
+export const SANS = "Montserrat";
 loadFont({
   family: SERIF,
   url: staticFile("Playfair.woff2"),
@@ -32,9 +32,9 @@ loadFont({
   url: staticFile("Montserrat.woff2"),
   weight: "100 900",
 });
-const EMOJI = '"Noto Color Emoji", "Apple Color Emoji", sans-serif';
+export const EMOJI = '"Noto Color Emoji", "Apple Color Emoji", sans-serif';
 
-const C = {
+export const C = {
   bg: "#F7F1E9",
   card: "#FFFBF6",
   ink: "#24211F",
@@ -45,13 +45,13 @@ const C = {
   soft: "#7b6760",
 };
 
-const FPS = 30;
+export const FPS = 30;
 const VIDEO_FRAMES = 744;
 const URL = "rechulaind.github.io";
-const s2f = (s: number) => Math.round(s * FPS);
+export const s2f = (s: number) => Math.round(s * FPS);
 
-type Part = { t: string; em?: boolean };
-type Caption = { start: number; end: number; parts: Part[] };
+export type Part = { t: string; em?: boolean };
+export type Caption = { start: number; end: number; parts: Part[] };
 
 // Transcript, split into short phrases. `em` = gold italic, like the site's hero.
 const captions: Caption[] = [
@@ -120,7 +120,7 @@ export const FiestasComposition = () => (
   />
 );
 
-const usePop = (delay = 0, damping = 14) => {
+export const usePop = (delay = 0, damping = 14) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({
@@ -130,7 +130,7 @@ const usePop = (delay = 0, damping = 14) => {
   });
 };
 
-const useOut = (dur: number, len = 6) => {
+export const useOut = (dur: number, len = 6) => {
   const frame = useCurrentFrame();
   return interpolate(frame, [dur - len, dur], [1, 0], {
     extrapolateLeft: "clamp",
@@ -138,7 +138,10 @@ const useOut = (dur: number, len = 6) => {
   });
 };
 
-const CaptionCard: React.FC<{ c: Caption; dur: number }> = ({ c, dur }) => {
+export const CaptionCard: React.FC<{ c: Caption; dur: number }> = ({
+  c,
+  dur,
+}) => {
   const frame = useCurrentFrame();
   const card = usePop(0, 16);
   const out = useOut(dur, 5);
@@ -191,7 +194,7 @@ const CaptionCard: React.FC<{ c: Caption; dur: number }> = ({ c, dur }) => {
   );
 };
 
-const Tag: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({
+export const Tag: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({
   children,
   dark,
 }) => (
@@ -213,7 +216,7 @@ const Tag: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({
   </div>
 );
 
-const UrlPill: React.FC<{ size?: number }> = ({ size = 44 }) => (
+export const UrlPill: React.FC<{ size?: number }> = ({ size = 44 }) => (
   <div
     style={{
       display: "inline-flex",
@@ -383,7 +386,10 @@ const AddressCard: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const Closing: React.FC = () => {
+export const Closing: React.FC<{
+  solid?: boolean;
+  extra?: React.ReactNode;
+}> = ({ solid, extra }) => {
   const frame = useCurrentFrame();
   const bg = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
   const logo = usePop(4, 13);
@@ -396,7 +402,9 @@ const Closing: React.FC = () => {
   });
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ backgroundColor: C.bg, opacity: 0.9 * bg }} />
+      <AbsoluteFill
+        style={{ backgroundColor: C.bg, opacity: (solid ? 1 : 0.9) * bg }}
+      />
       <AbsoluteFill
         style={{
           alignItems: "center",
@@ -443,6 +451,9 @@ const Closing: React.FC = () => {
         <div style={{ ...rise(t3), marginTop: 56 }}>
           <UrlPill size={48} />
         </div>
+        {extra ? (
+          <div style={{ ...rise(t3), marginTop: 34 }}>{extra}</div>
+        ) : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );
