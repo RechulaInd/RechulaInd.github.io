@@ -935,7 +935,7 @@ window.STOCK = [
     fotosVariante: { "Beige": "RC404-beige-modelo.jpg", "Chocolate": "RC404-chocolate-modelo.jpg" },
     fotosExtra: ["RC404-beige-modelo.jpg", "RC404-beige-atras.jpg", "RC404-chocolate-modelo.jpg", "RC404-chocolate-atras.jpg"],
     descripcion: "Vestido largo elastizado con escote drapeado, espalda descubierta y cuello halter con aro dorado tipo choker. En las fotos con modelo está doblado para mostrarlo más corto. Disponible en beige y chocolate. Talle único, va hasta un XL." },
-  { codigo: "RC405", nombre: "Body Un Hombro Strass", categoria: "Bodys", precio: 27000, talles: ["L"], nuevo: true, foto: "RC405.jpg",
+  { codigo: "RC405", nombre: "Body Un Hombro Strass", categoria: "Bodys", precio: 27000, talles: ["L"], nuevo: true, agotado: true, foto: "RC405.jpg",
     descripcion: "Body marrón de tela suave elastizada, escote a un hombro con aplique de strass en el bretel y broche abajo. Talle L." },
   { codigo: "RC406", nombre: "Body Estrella Dorada", categoria: "Bodys", precio: 18500, talles: ["Único"], nuevo: true, foto: "RC406.jpg",
     descripcion: "Body negro elastizado con escote recto fruncido, breteles finos y aplique de estrella de mar dorada. Talle único." },
