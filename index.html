@@ -639,8 +639,11 @@ window.LOCAL = {
   const pctPedido = list => ESC && list.reduce((s,p)=>s+(p.precio||0),0) >= ESC.desde ? ESC.descuento : C.descuento;
   const idx = new Map(STOCK.map((p,i)=>[p.codigo,i]));
   const foto = (f, thumb) => B + "fotos/" + (thumb ? "t/" : "") + f;
+  // Si una foto no carga (GitHub a veces publica archivos vacíos): miniatura → foto grande → copia en jsDelivr
+  window.rcF = el => { const s = el.getAttribute("src")||"", m = s.match(/fotos\/(t\/)?([^?#]+)$/); if (!m) { el.onerror=null; return; }
+    if (m[1]) el.src = s.replace("fotos/t/","fotos/"); else if (!/jsdelivr/.test(s)) el.src = "https://cdn.jsdelivr.net/gh/rechulaind/rechulaind.github.io@main/fotos/" + m[2]; else el.onerror = null; };
   const img = (p, thumb, v) => { const f = (v && p.fotosVariante && p.fotosVariante[v]) || p.foto;
-    return f ? `<img src="${esc(foto(f,thumb))}" alt="${esc(p.nombre)}" loading="lazy" ${thumb?`onerror="this.onerror=null;this.src='${esc(foto(f))}'"`:""}>` : ""; };
+    return f ? `<img src="${esc(foto(f,thumb))}" alt="${esc(p.nombre)}" loading="lazy" onerror="rcF(this)">` : ""; };
   const gaItem = (p,t,v) => ({item_id:p.codigo, item_name:p.nombre, item_category:p.categoria, item_variant:[t,v].filter(Boolean).join(" / ")||undefined, price:p.precio?cash(p):0, quantity:1});
   const ICON = {
     wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
@@ -676,7 +679,7 @@ window.LOCAL = {
   if (PON) {
     const fies = porNombre(PR.bannerFiestas, TEMPS.filter(p=>p.categoria==="Vestidos").concat(TEMPS));
     const regs = porNombre(PR.bannerRegalos, ALL.filter(p=>p.precio && p.precio < REG).sort((a,b)=>(MAS.includes(b.codigo)-MAS.includes(a.codigo))||idx.get(b.codigo)-idx.get(a.codigo)));
-    const phs = (l, x) => `<div class="phs">${x||""}${l.map(p=>`<div><img src="${esc(foto(p.foto))}" alt="${esc(p.nombre)}"></div>`).join("")}</div>`;
+    const phs = (l, x) => `<div class="phs">${x||""}${l.map(p=>`<div><img src="${esc(foto(p.foto,1))}" alt="${esc(p.nombre)}" onerror="rcF(this)"></div>`).join("")}</div>`;
     const stk = `<div class="stk"><div><i>${esc(PR.script)}</i><b>${C.descuento}%</b><b style="font-size:17px">OFF</b><small>en efectivo o<br>transferencia</small></div></div>`;
     const SL = [
       {act:"fiestas", h:`<div><div class="k">Llegó diciembre · ${esc(PR.nombre)} ${esc(PR.script)}</div><h2>${esc(PR.nombre)}<span class="sc">${esc(PR.script)}</span></h2><p>${C.descuento}% OFF en efectivo o transferencia · todo diciembre, en el local y en la web.</p></div>${phs(fies, stk)}<div><span class="go">Ver looks de fiesta →</span></div>`},
@@ -741,7 +744,7 @@ window.LOCAL = {
   ]).filter(b=>b.l.length>=2).slice(0,4).map(b=>({...b, n:b.l.length, p:b.c===TEMP.coleccion||b.tp ? (b.l.find(p=>p.foto && p.categoria==="Vestidos" && /brill|lentej|sat[eé]n|glitter|metal/i.test(p.nombre)) || b.l.find(p=>p.foto && p.categoria==="Vestidos") || b.l.find(p=>p.foto)) : b.c==="Nuevos" ? b.l.find(p=>p.foto) : conFoto(b.l)}));
   try { JSON.parse(localStorage.getItem("rechula-grupos")||"[]").forEach(g=>GRUPOS.includes(g)&&fSz.add(g)); } catch(e){}
   function drawCats(){
-    if (!$("cats").children.length) $("cats").innerHTML = BLOQ.map(b=>`<button class="blk" data-c="${esc(b.c)}" data-t="${b.tp?1:""}">${b.p?`<img src="${esc(foto(b.p.foto))}" alt="" loading="lazy">`:""}<div><b>${esc(b.t)}</b><span>Ver ${b.n} prendas</span></div></button>`).join("");
+    if (!$("cats").children.length) $("cats").innerHTML = BLOQ.map(b=>`<button class="blk" data-c="${esc(b.c)}" data-t="${b.tp?1:""}">${b.p?`<img src="${esc(foto(b.p.foto,1))}" alt="" loading="lazy" onerror="rcF(this)">`:""}<div><b>${esc(b.t)}</b><span>Ver ${b.n} prendas</span></div></button>`).join("");
     const chips = ["Todo", TEMP.coleccion, ...(REG?["Regalos"]:[]), "Nuevos", ...catsAll];
     $("chips").innerHTML = chips.map(c=>{ const on = c==="Todo" ? fCat==="Todo"&&!fTemp : c===TEMP.coleccion ? fTemp : fCat===c; return `<button class="chip ${on?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`; }).join("");
     $("sizeBtn").classList.toggle("on", fSz.size>0);
@@ -901,7 +904,7 @@ window.LOCAL = {
     let talle = p.talles.length===1 ? p.talles[0] : (p.talles.find(t=>grupos(t).some(g=>fSz.has(g))) || null);
     const F = [...new Set([p.foto, ...(p.fotosExtra||[]), ...Object.values(p.fotosVariante||{})].filter(Boolean))];
     const look = lookFor(p);
-    open(`<div class="gal" id="gal">${F.map((f,n)=>`<div data-n="${n}"><img src="${esc(foto(f))}" alt="${esc(p.nombre)}"></div>`).join("")}</div>
+    open(`<div class="gal" id="gal">${F.map((f,n)=>`<div data-n="${n}"><img src="${esc(foto(f))}" alt="${esc(p.nombre)}" onerror="rcF(this)"></div>`).join("")}</div>
       ${F.length>1?`<div class="dots" id="dots">${F.map((f,n)=>`<i class="${n?"":"on"}"></i>`).join("")}</div>`:""}
       <div class="det">
         <div class="cat-l">${esc(p.categoria)} · ${esc(p.codigo)}</div>
@@ -942,7 +945,7 @@ window.LOCAL = {
   }
 
   /* --- Visor de fotos --- */
-  function openLB(F, n){ const s=$("lbs"); s.innerHTML = F.map(f=>`<div><img src="${esc(foto(f))}" alt=""></div>`).join(""); $("lb").hidden=false; document.documentElement.style.overflow="hidden"; requestAnimationFrame(()=>s.scrollLeft=n*s.clientWidth); T("ver_fotos","ViewPhotos",{ga:{fotos:F.length}}); }
+  function openLB(F, n){ const s=$("lbs"); s.innerHTML = F.map(f=>`<div><img src="${esc(foto(f))}" alt="" onerror="rcF(this)"></div>`).join(""); $("lb").hidden=false; document.documentElement.style.overflow="hidden"; requestAnimationFrame(()=>s.scrollLeft=n*s.clientWidth); T("ver_fotos","ViewPhotos",{ga:{fotos:F.length}}); }
   function closeLB(){ $("lb").hidden=true; document.documentElement.style.overflow=""; }
   $("lbx").onclick = closeLB;
   $("lbs").onclick = e => { const i=e.target.closest("img"); if(!i){ closeLB(); return; } i.parentElement.classList.toggle("z"); };
