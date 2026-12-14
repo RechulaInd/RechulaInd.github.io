@@ -1073,4 +1073,7 @@ window.STOCK = [
     fotosVariante: { "Chocolate": "RC453.jpg", "Blanco": "RC453-blanco.jpg" },
     fotosExtra: ["RC453-atras.jpg", "RC453-blanco.jpg", "RC453-blanco-atras.jpg"],
     descripcion: "Vestido corto strapless elastizado con falda de doble volado. Chocolate talle único hasta XL; blanco talle único hasta L." },
+  { codigo: "RC454", nombre: "Jean Wide Bolsillos Tapita", categoria: "Pantalones", precio: 53000, talles: ["36"], nuevo: true, foto: "RC454.jpg",
+    fotosExtra: ["RC454-atras.jpg"],
+    descripcion: "Jean wide leg celeste con lavado gastado, tiro medio y bolsillos traseros con tapita en punta. Talle 36." },
 ];
