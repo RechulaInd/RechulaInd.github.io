@@ -767,7 +767,7 @@ window.LOCAL = {
   const card = (p, kind) => `<button class="card" data-k="${esc(p.codigo)}">
       <div class="ph">${img(p,true)}${kind==="top"?'<span class="tag top">Favorita</span>':NUEVOS.has(p.codigo)?'<span class="tag">Nuevo</span>':esTemp(p)?'<span class="tag fx">Fiestas</span>':""}
         <span class="add" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>
-      <div class="info"><div class="nm">${esc(p.nombre)}</div>
+      <div class="info"><div class="cod" style="font-size:11px;letter-spacing:.06em;opacity:.6;margin-bottom:2px">${esc(p.codigo)}</div><div class="nm">${esc(p.nombre)}</div>
         ${p.precioEspecial?`<div class="pr"><b>${money(p.precioEspecial)}</b>${p.precio>p.precioEspecial?`<s>${money(p.precio)}</s>`:""}</div><div class="pr"><span class="off">${esc((p.promoTexto||"Precio especial").toUpperCase())}</span></div>`
           :p.precio?`<div class="pr"><b>${money(cash(p))}</b><s>${money(p.precio)}</s></div><div class="pr"><span class="off">${C.descuento}% OFF EN EFECTIVO</span></div>`
           :`<div class="pr"><b style="font-weight:500;font-size:14px">Consultá el precio</b></div>`}
@@ -908,7 +908,7 @@ window.LOCAL = {
       ${F.length>1?`<div class="dots" id="dots">${F.map((f,n)=>`<i class="${n?"":"on"}"></i>`).join("")}</div>`:""}
       <div class="det">
         <div class="cat-l">${esc(p.categoria)} · ${esc(p.codigo)}</div>
-        <h2>${esc(p.nombre)}</h2>
+        <div style="font-size:12px;letter-spacing:.06em;opacity:.6">${esc(p.codigo)}</div><h2>${esc(p.nombre)}</h2>
         ${p.precio?`<div class="dprice">${p.precioEspecial?`<b>${money(p.precioEspecial)}</b>${p.precio>p.precioEspecial?`<s>${money(p.precio)}</s>`:""}<span class="off">${esc(p.promoTexto||"Precio especial")}</span>`:`<b>${money(cash(p))}</b><s>${money(p.precio)}</s><span class="off">${C.descuento}% OFF efectivo</span>`}</div>${ESC&&p.precio&&!p.precioEspecial?`<div class="dtier">${ESC.descuento}% OFF si tu compra supera ${money(ESC.desde)}</div>`:""}
         <div class="dsub">Precio de lista ${money(p.precio)}${C.cuotas?` · o ${C.cuotas} cuotas sin interés de ${money(p.precio/C.cuotas)}`:" con tarjeta"}</div>`
         :`<div class="dprice"><b style="font-size:20px">Consultá el precio por WhatsApp</b></div>`}
