@@ -262,8 +262,8 @@ window.STOCK = [
     variantes: ["Blanco", "Negro"],
     descripcion: "Top de encaje con volados finitos, escote en V, breteles finos y tira para atar al frente. Talle único." },
   { codigo: "RC123", nombre: "Top Encaje Pañuelo Tirita", categoria: "Tops", precio: 20300, talles: ["Único"], nuevo: true, foto: "RC123.jpg",
-    variantes: ["Crudo", "Chocolate"],
-    descripcion: "Top de encaje transparente con escote en V, breteles finos, volado en la cintura y tirita larga al costado. Talle único." },
+    variantes: ["Crudo"],
+    descripcion: "Top de encaje transparente con escote en V, breteles finos, volado en la cintura y tirita larga al costado. Disponible en crudo (chocolate agotado). Talle único." },
   { codigo: "RC124", nombre: "Vestido Tul Canela", categoria: "Vestidos", precio: 20400, talles: ["Único"], nuevo: true, foto: "RC124.jpg",
     descripcion: "Vestido corto strapless de tul color canela, con frunces al costado que marcan la figura y falda con volados en capas. Talle único." },
   { codigo: "RC125", nombre: "Musculosa Lentejuelas Doradas", categoria: "Tops", precio: 28000, talles: ["Único"], nuevo: true, foto: "RC125.jpg",
@@ -1076,4 +1076,6 @@ window.STOCK = [
   { codigo: "RC454", nombre: "Jean Wide Bolsillos Tapita", categoria: "Pantalones", precio: 53000, talles: ["36"], nuevo: true, foto: "RC454.jpg",
     fotosExtra: ["RC454-atras.jpg"],
     descripcion: "Jean wide leg celeste con lavado gastado, tiro medio y bolsillos traseros con tapita en punta. Talle 36." },
+  { codigo: "RC455", nombre: "Jean Wide Leopardo Negro", categoria: "Pantalones", precio: 47000, talles: ["Hasta 44"], nuevo: true, foto: "RC455.jpg",
+    descripcion: "Jean wide leg de tiro alto con estampa animal print leopardo en negro y gris, cinco bolsillos y pierna recta amplia. Talles hasta el 44." },
 ];
