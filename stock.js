@@ -1038,7 +1038,7 @@ window.STOCK = [
   { codigo: "RC444", nombre: "Vestido Halter Lentejuelas Espalda Libre", categoria: "Vestidos", precio: 36000, talles: ["Único"], nuevo: true, foto: "RC444.jpg",
     fotosExtra: ["RC444-atras.jpg"],
     descripcion: "Vestido corto chocolate de lentejuelas con escote drapeado, cuello halter para atar y espalda descubierta con tira cruzada. Talle único." },
-  { codigo: "RC445", nombre: "Vestido Halter Encaje Volados", categoria: "Vestidos", precio: 33000, talles: ["S"], nuevo: true, foto: "RC445.jpg",
+  { codigo: "RC445", nombre: "Vestido Halter Encaje Volados", categoria: "Vestidos", precio: 33000, talles: ["S"], nuevo: true, foto: "RC445-negro.jpg",
     variantes: ["Blanco", "Negro"],
     fotosVariante: { "Blanco": "RC445.jpg", "Negro": "RC445-negro.jpg" },
     fotosExtra: ["RC445-atras.jpg", "RC445-negro.jpg", "RC445-negro-atras.jpg"],
