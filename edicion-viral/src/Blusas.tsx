@@ -32,7 +32,7 @@ const clips: Clip[] = [
   },
 ];
 
-const pieces = place(clips);
+export const pieces = place(clips);
 const VIDEO = totalOf(pieces);
 const FADE = 8;
 const CLOSING = 105;
