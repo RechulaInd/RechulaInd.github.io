@@ -1077,4 +1077,6 @@ window.STOCK = [
     descripcion: "Jean wide leg celeste con lavado gastado, tiro medio y bolsillos traseros con tapita en punta. Talle 36." },
   { codigo: "RC455", nombre: "Jean Wide Leopardo Negro", categoria: "Pantalones", precio: 47000, talles: ["36", "38", "40", "42", "44"], nuevo: true, foto: "RC455.jpg",
     descripcion: "Jean wide leg de tiro alto con estampa animal print leopardo en negro y gris, cinco bolsillos y pierna recta amplia. Talles 36 al 44." },
+  { codigo: "RC456", nombre: "Remera Mangas Volado Calado", categoria: "Remeras", precio: 25000, talles: ["S", "M"], nuevo: true, foto: "RC456.jpg",
+    descripcion: "Remera blanca de algodón entallada con cuello redondo y mangas de doble volado calado tipo crochet. Talles S y M." },
 ];
