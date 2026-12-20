@@ -51,10 +51,12 @@ const useBounce = (delay: number, damping = 9) => {
 const line: React.CSSProperties = {
   fontFamily: ROUND,
   fontWeight: 700,
-  fontSize: 46,
+  fontSize: 50,
   lineHeight: 1.2,
   color: "white",
-  textShadow: "0 3px 10px rgba(0,0,0,0.55)",
+  WebkitTextStroke: "6px rgba(0,0,0,0.55)",
+  paintOrder: "stroke fill",
+  textShadow: "0 4px 14px rgba(0,0,0,0.6)",
 };
 
 const Plain: React.FC<{ children: React.ReactNode; delay: number }> = ({
@@ -115,36 +117,6 @@ const GrinchWord: React.FC<{ delay: number }> = ({ delay }) => {
   );
 };
 
-const Snow: React.FC = () => {
-  const frame = useCurrentFrame();
-  const flakes = Array.from({ length: 14 }, (_, i) => i);
-  return (
-    <>
-      {flakes.map((i) => {
-        const x = (i * 71) % 100;
-        const speed = 0.8 + ((i * 37) % 10) / 10;
-        const y = ((frame * speed + i * 53) % 260) - 30;
-        return (
-          <span
-            key={i}
-            style={{
-              position: "absolute",
-              left: `${x}%`,
-              top: y,
-              fontSize: 18 + (i % 3) * 6,
-              color: "white",
-              opacity: 0.85,
-              transform: `translateX(${Math.sin((frame + i * 20) / 15) * 8}px)`,
-            }}
-          >
-            ❄
-          </span>
-        );
-      })}
-    </>
-  );
-};
-
 const Pov: React.FC = () => {
   const frame = useCurrentFrame();
   const a = useBounce(0, 14);
@@ -164,35 +136,12 @@ const Pov: React.FC = () => {
     >
       <div
         style={{
-          position: "relative",
-          width: 600,
-          padding: "34px 30px 38px",
-          borderRadius: 48,
           textAlign: "center",
-          background: "rgba(16,40,24,0.42)",
-          backdropFilter: "blur(6px)",
-          border: "3px solid rgba(255,255,255,0.35)",
-          boxShadow: "0 20px 50px rgba(0,0,0,0.3)",
-          overflow: "hidden",
           opacity: a,
           transform: `scale(${0.85 + 0.15 * a})`,
         }}
       >
-        <Snow />
-        <div
-          style={{
-            display: "inline-block",
-            fontFamily: ROUND,
-            fontWeight: 700,
-            fontSize: 40,
-            letterSpacing: "0.1em",
-            color: "white",
-            background: RED,
-            padding: "6px 22px",
-            borderRadius: 999,
-            transform: `scale(${tag}) rotate(-4deg)`,
-          }}
-        >
+        <div style={{ ...line, fontSize: 58, transform: `scale(${tag})` }}>
           POV:
         </div>
         <Plain delay={8}>sos el</Plain>
