@@ -1142,4 +1142,7 @@ window.STOCK = [
     fotosVariante: { "Chocolate": "RC474-chocolate.jpg", "Crudo": "RC474-crudo.jpg" },
     fotosExtra: ["RC474-chocolate.jpg", "RC474-crudo.jpg"],
     descripcion: "Minifalda de tejido calado en ondas con lentejuelas, forrada y al cuerpo. Disponible en chocolate y crudo. Talle único." },
+  { codigo: "RC475", nombre: "Minifalda Tejida Blanca con Short", categoria: "Polleras", precio: 24000, talles: ["Único"], nuevo: true, foto: "RC475.jpg",
+    fotosExtra: ["RC475-short.jpg"],
+    descripcion: "Minifalda blanca de tejido calado texturizado con short interior incorporado. Talle único." },
 ];
