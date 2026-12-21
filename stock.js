@@ -1129,4 +1129,10 @@ window.STOCK = [
   { codigo: "RC470", nombre: "Vestido Largo Satén Espalda Lazos", categoria: "Vestidos", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC470.jpg",
     fotosExtra: ["RC470-atras.jpg"],
     descripcion: "Vestido largo satinado champagne con escote drapeado, breteles finos y espalda descubierta con tiras para atar y frunce." },
+  { codigo: "RC471", nombre: "Top Encaje Volados Blanco", categoria: "Tops", precio: 38000, talles: ["M"], nuevo: true, foto: "RC471.jpg",
+    descripcion: "Top blanco de encaje floral con breteles finos regulables y volados en capas con ruedo asimétrico. Talle M." },
+  { codigo: "RC472", nombre: "Musculosa Broderie Puntilla", categoria: "Tops", precio: 32000, talles: ["M"], nuevo: true, foto: "RC472.jpg",
+    descripcion: "Musculosa crudo de broderie calado con flores, escote redondo y ruedo con puntilla de crochet. Talle M." },
+  { codigo: "RC473", nombre: "Corset Encaje Puntilla Blanco", categoria: "Tops", precio: 38000, talles: ["S"], nuevo: true, foto: "RC473.jpg",
+    descripcion: "Corset blanco de encaje con taza, ballenas, breteles regulables y ruedo de puntilla de pestañas. Talle S." },
 ];
