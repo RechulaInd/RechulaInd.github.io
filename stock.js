@@ -1145,4 +1145,6 @@ window.STOCK = [
   { codigo: "RC475", nombre: "Minifalda Tejida Blanca con Short", categoria: "Polleras", precio: 24000, talles: ["Único"], nuevo: true, foto: "RC475.jpg",
     fotosExtra: ["RC475-short.jpg"],
     descripcion: "Minifalda blanca de tejido calado texturizado con short interior incorporado. Talle único." },
+  { codigo: "RC476", nombre: "Blusa Broderie Botones Volados", categoria: "Blusas", precio: 32000, talles: ["M"], nuevo: true, foto: "RC476.jpg",
+    descripcion: "Blusa blanca de broderie calado sin mangas, con volados en los hombros, escote redondo y botones de coco al frente. Talle M." },
 ];
