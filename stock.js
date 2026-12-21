@@ -1137,4 +1137,9 @@ window.STOCK = [
     descripcion: "Musculosa crudo de broderie calado con flores, escote redondo y ruedo con puntilla de crochet. Talle M." },
   { codigo: "RC473", nombre: "Corset Encaje Puntilla Blanco", categoria: "Tops", precio: 38000, talles: ["S"], nuevo: true, foto: "RC473.jpg",
     descripcion: "Corset blanco de encaje con taza, ballenas, breteles regulables y ruedo de puntilla de pestañas. Talle S." },
+  { codigo: "RC474", nombre: "Minifalda Calada Lentejuelas", categoria: "Polleras", precio: 20000, talles: ["Único"], nuevo: true, foto: "RC474.jpg",
+    variantes: ["Chocolate", "Crudo"],
+    fotosVariante: { "Chocolate": "RC474-chocolate.jpg", "Crudo": "RC474-crudo.jpg" },
+    fotosExtra: ["RC474-chocolate.jpg", "RC474-crudo.jpg"],
+    descripcion: "Minifalda de tejido calado en ondas con lentejuelas, forrada y al cuerpo. Disponible en chocolate y crudo. Talle único." },
 ];
