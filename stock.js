@@ -1170,4 +1170,9 @@ window.STOCK = [
     descripcion: "Pantalón wide chocolate de tela texturizada con cintura elastizada. Talle 3." },
   { codigo: "RC486", nombre: "Falda Volados Lino con Short", categoria: "Polleras", precio: 34500, talles: ["M", "L", "XL"], nuevo: true, foto: "RC486.jpg",
     descripcion: "Minifalda de lino marrón con volados en capas, cintura elastizada, bolsillos y short incorporado abajo. Talles M, L y XL." },
+  { codigo: "RC487", nombre: "Vestido Strass Nudo al Hombro", categoria: "Vestidos", precio: 37500, talles: ["Talle grande"], nuevo: true, foto: "RC487.jpg",
+    variantes: ["Azul marino", "Verde", "Negro"],
+    fotosVariante: { "Azul marino": "RC487-azul.jpg", "Verde": "RC487-verde.jpg", "Negro": "RC487-negro.jpg" },
+    fotosExtra: ["RC487-azul.jpg", "RC487-verde.jpg", "RC487-negro.jpg"],
+    descripcion: "Vestido corto elastizado con strass al tono, escote asimétrico y nudo con lazo en un hombro. Disponible en azul marino, verde y negro. Talle grande." },
 ];
