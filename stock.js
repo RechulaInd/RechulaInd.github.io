@@ -1168,4 +1168,6 @@ window.STOCK = [
     descripcion: "Pantalón wide de tela suave estampada con flores grises sobre crudo, cintura elastizada." },
   { codigo: "RC485", nombre: "Pantalón Texturizado Chocolate", categoria: "Pantalones", precio: 17000, talles: ["3"], nuevo: true, foto: "RC485.jpg",
     descripcion: "Pantalón wide chocolate de tela texturizada con cintura elastizada. Talle 3." },
+  { codigo: "RC486", nombre: "Falda Volados Lino con Short", categoria: "Polleras", precio: 34500, talles: ["M", "L", "XL"], nuevo: true, foto: "RC486.jpg",
+    descripcion: "Minifalda de lino marrón con volados en capas, cintura elastizada, bolsillos y short incorporado abajo. Talles M, L y XL." },
 ];
