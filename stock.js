@@ -1161,7 +1161,7 @@ window.STOCK = [
     descripcion: "Pantalón wide de morley acanalado marrón con efecto batik, cintura elastizada con cordón y bolsillos. Talle 4." },
   { codigo: "RC482", nombre: "Pantalón Gasa Marrón", categoria: "Pantalones", precio: 31200, talles: ["6"], nuevo: true, foto: "RC482.jpg",
     descripcion: "Pantalón wide de gasa marrón chocolate lisa con cintura elastizada y bolsillos. Talle 6." },
-  { codigo: "RC483", nombre: "Pantalón Bordado Flores", categoria: "Pantalones", precio: 23000, talles: ["Único"], nuevo: true, foto: "RC483.jpg",
+  { codigo: "RC483", nombre: "Pantalón Bordado Flores", categoria: "Pantalones", precio: 23000, precioEspecial: 23000, promoTexto: "Precio en efectivo o transf.", talles: ["Único"], nuevo: true, foto: "RC483.jpg",
     variantes: ["Gris", "Chocolate"],
     descripcion: "Pantalón wide de lino con flores bordadas en dorado, cintura elastizada con cordón y bolsillos. Disponible en gris y chocolate. Talle único, va hasta un 42." },
   { codigo: "RC484", nombre: "Pantalón Floral Gris", categoria: "Pantalones", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC484.jpg",
