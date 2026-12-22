@@ -1200,6 +1200,8 @@ window.STOCK = [
   { codigo: "RC496", nombre: "Musculosa Botones Forrados", categoria: "Tops", precio: 25000, talles: ["XS", "M"], nuevo: true, foto: "RC496.jpg",
     variantes: ["Marrón", "Azul marino", "Blanco"],
     descripcion: "Musculosa de algodón elastizado con breteles finos, busto fruncido, costuras al cuerpo y botones forrados al frente. Marrón en talle XS, azul marino en talle M y blanca en talle XS." },
+  { codigo: "RC497", nombre: "Top Halter Cuello Mao Gota", categoria: "Tops", precio: 23000, talles: ["Único"], nuevo: true, foto: "RC497.jpg",
+    descripcion: "Top blanco elastizado con cuello mao halter, botón de lazo oriental y abertura gota al frente. Talle único." },
 ];
 // Promos con fecha de vencimiento: después de promoHasta vuelven al descuento general
 (window.STOCK||[]).forEach(function(p){ if(p.promoHasta && new Date()>new Date(p.promoHasta)){ delete p.precioEspecial; delete p.promoTexto; } });
