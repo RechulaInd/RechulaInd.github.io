@@ -1177,7 +1177,7 @@ window.STOCK = [
     descripcion: "Vestido corto elastizado con strass al tono, escote asimétrico y nudo con lazo en un hombro. Disponible en azul marino, verde y negro. Talle grande." },
   { codigo: "RC488", nombre: "Musculosa Acanalada Escote Cuadrado", categoria: "Tops", precio: 44500, precioEspecial: 33375, promoTexto: "Solo hoy 25% OFF efectivo o transf.", promoHasta: "2026-12-23T03:00:00Z", talles: ["S/M"], nuevo: true, foto: "RC488.jpg",
     descripcion: "Musculosa blanca de morley acanalado con escote cuadrado y breteles anchos. Talle S/M." },
-  { codigo: "RC489", nombre: "Top Cuello Mao Lazo Oriental", categoria: "Tops", precio: 23400, precioEspecial: 17550, promoTexto: "Solo hoy 25% OFF efectivo o transf.", promoHasta: "2026-12-23T03:00:00Z", talles: ["Único"], nuevo: true, foto: "RC489.jpg",
+  { codigo: "RC489", nombre: "Top Cuello Mao Lazo Oriental", categoria: "Tops", precio: 23400, talles: ["Único"], nuevo: true, foto: "RC489.jpg",
     variantes: ["Blanco", "Chocolate"],
     fotosVariante: { "Blanco": "RC489.jpg", "Chocolate": "RC489-chocolate.jpg" },
     fotosExtra: ["RC489-chocolate.jpg"],
