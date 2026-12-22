@@ -1197,6 +1197,9 @@ window.STOCK = [
     fotosVariante: { "Negro": "RC495.jpg", "Chocolate": "RC495-chocolate.jpg" },
     fotosExtra: ["RC495-chocolate.jpg"],
     descripcion: "Musculosa acanalada con bordado de lentejuelas y mostacillas colgantes. Disponible en negro y chocolate. Talle S." },
+  { codigo: "RC496", nombre: "Musculosa Botones Forrados", categoria: "Tops", precio: 25000, talles: ["XS", "M"], nuevo: true, foto: "RC496.jpg",
+    variantes: ["Marrón", "Azul marino", "Blanco"],
+    descripcion: "Musculosa de algodón elastizado con breteles finos, busto fruncido, costuras al cuerpo y botones forrados al frente. Marrón en talle XS, azul marino en talle M y blanca en talle XS." },
 ];
 // Promos con fecha de vencimiento: después de promoHasta vuelven al descuento general
 (window.STOCK||[]).forEach(function(p){ if(p.promoHasta && new Date()>new Date(p.promoHasta)){ delete p.precioEspecial; delete p.promoTexto; } });
