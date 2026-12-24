@@ -3,6 +3,7 @@ import { CatalogoComposition } from "./Catalogo";
 import { BlusasComposition } from "./Blusas";
 import { BlusasVeranoComposition } from "./BlusasVerano";
 import { ChristmasComposition } from "./Christmas";
+import { LlenoComposition } from "./Lleno";
 import { GrinchComposition } from "./Grinch";
 import { DescuentosComposition } from "./Descuentos";
 import { RegaloComposition } from "./Regalo";
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => {
       <BlusasVeranoComposition />
       <GrinchComposition />
       <ChristmasComposition />
+      <LlenoComposition />
     </>
   );
 };
