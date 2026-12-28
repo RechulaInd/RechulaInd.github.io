@@ -1202,6 +1202,9 @@ window.STOCK = [
     descripcion: "Musculosa de algodón elastizado con breteles finos, busto fruncido, costuras al cuerpo y botones forrados al frente. Marrón en talle XS, azul marino en talle M y blanca en talle XS." },
   { codigo: "RC497", nombre: "Top Halter Cuello Mao Gota", categoria: "Tops", precio: 23000, talles: ["Único"], nuevo: true, foto: "RC497.jpg",
     descripcion: "Top blanco elastizado con cuello mao halter, botón de lazo oriental y abertura gota al frente. Talle único." },
+  { codigo: "RC498", nombre: "Musculosa Lentejuelas Forrada", categoria: "Tops", precio: 46500, talles: ["L"], nuevo: true, foto: "RC498.jpg",
+    variantes: ["Negro", "Chocolate"],
+    descripcion: "Musculosa forrada bordada en lentejuelas en toda la prenda, escote redondo y breteles anchos. Disponible en negro y chocolate. Talle L." },
 ];
 // Promos con fecha de vencimiento: después de promoHasta vuelven al descuento general
 (window.STOCK||[]).forEach(function(p){ if(p.promoHasta && new Date()>new Date(p.promoHasta)){ delete p.precioEspecial; delete p.promoTexto; } });
