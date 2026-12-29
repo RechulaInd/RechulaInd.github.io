@@ -910,7 +910,7 @@ window.STOCK = [
   { codigo: "RC393", nombre: "Short Jean Tiro Bajo Bordado", categoria: "Shorts", precio: 41000, talles: ["36", "38", "40"], nuevo: true, foto: "RC393.jpg",
     fotosExtra: ["RC393-atras.jpg"],
     descripcion: "Short de jean celeste tiro bajo con bolsillos traseros con tapita, botón dorado y bordado en hilo dorado. Ruedo doblado. Talles 36, 38 y 40." },
-  { codigo: "RC394", nombre: "Short Gabardina Blanco Tiro Medio", categoria: "Shorts", precio: 33000, talles: ["36", "38", "40", "42"], nuevo: true, foto: "RC394.jpg",
+  { codigo: "RC394", nombre: "Short Gabardina Blanco Tiro Medio", categoria: "Shorts", precio: 41000, talles: ["36", "38", "40", "42"], nuevo: true, foto: "RC394.jpg",
     fotosExtra: ["RC394-atras.jpg"],
     descripcion: "Short blanco de gabardina, tiro medio, cinco bolsillos y ruedo doblado. Un básico para todo el verano. Talles 36 al 42." },
   { codigo: "RC395", nombre: "Jean Wide Leg Blanco", categoria: "Pantalones", precio: 50000, talles: ["36", "38", "44", "46"], nuevo: true, foto: "RC395.jpg",
