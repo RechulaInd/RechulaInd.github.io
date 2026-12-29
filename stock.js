@@ -796,7 +796,7 @@ window.STOCK = [
   { codigo: "RC349", nombre: "Skort Jean Índigo", categoria: "Shorts", precio: 41000, talles: ["34"], nuevo: true, foto: "RC349.jpg",
     fotosExtra: ["RC349-atras.jpg"],
     descripcion: "Skort de jean azul índigo con costuras en contraste y cinco bolsillos: por fuera minifalda y por dentro short. Talle 34." },
-  { codigo: "RC350", nombre: "Short Jean Estampado Beige", categoria: "Shorts", precio: 39500, talles: ["36"], nuevo: true, foto: "RC350.jpg",
+  { codigo: "RC350", nombre: "Short Jean Estampado Beige", categoria: "Shorts", precio: 39500, talles: ["36"], nuevo: true, agotado: true, foto: "RC350.jpg",
     fotosExtra: ["RC350-atras.jpg"],
     descripcion: "Short de jean crudo con estampa paisley y flores en tono topo, tiro bajo y ruedo desflecado. Talle 36." },
   { codigo: "RC351", nombre: "Short Jean Negro Tiro Bajo", categoria: "Shorts", precio: 41000, talles: ["36", "40", "42"], nuevo: true, foto: "RC351.jpg",
