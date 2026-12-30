@@ -314,7 +314,7 @@ window.STOCK = [
     descripcion: "Remera beige de algodón con escote en V, manga corta y estampa de corazoncitos bordó en todo el frente." },
   { codigo: "RC141", nombre: "Remerón Salchicha", categoria: "Remeras", precio: 19000, talles: ["Único"], nuevo: true, foto: "RC141.jpg",
     descripcion: "Remerón oversize de algodón color arena con estampa de un perro salchicha con anteojos de sol y pañuelo, sobre fondo a rayas verde y crudo. Talle único." },
-  { codigo: "RC142", nombre: "Vestido Volados Finitos", categoria: "Vestidos", precio: 26000, talles: ["Único"], nuevo: true, foto: "RC142.jpg",
+  { codigo: "RC142", nombre: "Vestido Volados Finitos", categoria: "Vestidos", precio: 26000, talles: ["Único"], nuevo: true, agotado: true, foto: "RC142.jpg",
     variantes: ["Blanco"],
     descripcion: "Vestido corto entallado de tela elastizada con volados finitos en todo el cuerpo, escote recto y breteles dobles. Con forro. Disponible en blanco (negro agotado). Talle único." },
   { codigo: "RC143", nombre: "Blusa Flores Lentejuelas", categoria: "Blusas", precio: 34000, talles: ["M/L"], nuevo: true, foto: "RC143.jpg",
