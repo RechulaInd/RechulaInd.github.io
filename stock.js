@@ -1205,6 +1205,10 @@ window.STOCK = [
   { codigo: "RC498", nombre: "Musculosa Lentejuelas Forrada", categoria: "Tops", precio: 46500, talles: ["L"], nuevo: true, foto: "RC498.jpg",
     variantes: ["Negro", "Chocolate"],
     descripcion: "Musculosa forrada bordada en lentejuelas en toda la prenda, escote redondo y breteles anchos. Disponible en negro y chocolate. Talle L." },
+  { codigo: "RC499", nombre: "Minifalda Volados Bordada Blanca", categoria: "Polleras", precio: 29500, talles: ["4"], nuevo: true, foto: "RC499.jpg",
+    descripcion: "Minifalda blanca de lino con bordados al tono, cintura elastizada y volados asimétricos en capas. Talle 4." },
+  { codigo: "RC500", nombre: "Falda Midi Bordada Beige", categoria: "Polleras", precio: 29500, talles: ["4"], nuevo: true, foto: "RC500.jpg",
+    descripcion: "Falda midi beige con flores bordadas en blanco, cintura elastizada y tres volados. Talle 4." },
 ];
 // Promos con fecha de vencimiento: después de promoHasta vuelven al descuento general
 (window.STOCK||[]).forEach(function(p){ if(p.promoHasta && new Date()>new Date(p.promoHasta)){ delete p.precioEspecial; delete p.promoTexto; } });
