@@ -1214,6 +1214,8 @@ window.STOCK = [
     descripcion: "Top strapless de lino con cuerpo smock elastizado, peplum con vuelo y flores bordadas. Disponible en crudo, blanco con bordado beige y blanco con bordado plateado. Talle único." },
   { codigo: "RC502", nombre: "Musculosa Texturizada Cintura Fruncida", categoria: "Tops", precio: 26000, talles: ["Único"], nuevo: true, foto: "RC502.jpg",
     descripcion: "Musculosa blanca de tela texturizada con breteles finos, cintura fruncida elastizada y peplum. Talle único." },
+  { codigo: "RC503", nombre: "Minifalda Encaje Asimétrica Blanca", categoria: "Polleras", precio: 26000, talles: ["Único"], nuevo: true, foto: "RC503.jpg",
+    descripcion: "Minifalda blanca de encaje de rosas, forrada, con cintura elastizada y ruedo asimétrico con punta al costado. Talle único." },
 ];
 // Promos con fecha de vencimiento: después de promoHasta vuelven al descuento general
 (window.STOCK||[]).forEach(function(p){ if(p.promoHasta && new Date()>new Date(p.promoHasta)){ delete p.precioEspecial; delete p.promoTexto; } });
