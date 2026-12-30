@@ -1209,6 +1209,9 @@ window.STOCK = [
     descripcion: "Minifalda blanca de lino con bordados al tono, cintura elastizada y volados asimétricos en capas. Talle 4." },
   { codigo: "RC500", nombre: "Falda Midi Bordada Beige", categoria: "Polleras", precio: 26000, talles: ["Único"], nuevo: true, foto: "RC500.jpg",
     descripcion: "Falda midi beige con flores bordadas en blanco, cintura elastizada y tres volados. Talle único, va hasta un XL." },
+  { codigo: "RC501", nombre: "Top Strapless Smock Bordado", categoria: "Tops", precio: 23000, talles: ["Único"], nuevo: true, foto: "RC501.jpg",
+    variantes: ["Crudo", "Blanco y beige", "Blanco y plata"],
+    descripcion: "Top strapless de lino con cuerpo smock elastizado, peplum con vuelo y flores bordadas. Disponible en crudo, blanco con bordado beige y blanco con bordado plateado. Talle único." },
 ];
 // Promos con fecha de vencimiento: después de promoHasta vuelven al descuento general
 (window.STOCK||[]).forEach(function(p){ if(p.promoHasta && new Date()>new Date(p.promoHasta)){ delete p.precioEspecial; delete p.promoTexto; } });
