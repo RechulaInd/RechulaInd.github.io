@@ -1112,7 +1112,7 @@ window.STOCK = [
     descripcion: "Vestido largo de tul elastizado estampado con escote drapeado, tajo y espalda descubierta con tiras cruzadas para atar. Disponible en tres estampas." },
   { codigo: "RC464", nombre: "Vestido Largo Tejido Halter", categoria: "Vestidos", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC464.jpg",
     variantes: ["Negro"],
-    fotosExtra: ["RC464-atras.jpg", "RC464-crudo.jpg", "RC464-crudo-atras.jpg"],
+    fotosExtra: ["RC464-atras.jpg"],
     descripcion: "Vestido largo tejido acanalado con cuello halter, espalda descubierta con tiras cruzadas y tajo al costado. Disponible en negro y crudo." },
   { codigo: "RC465", nombre: "Vestido Largo Satén Sirena Nudo", categoria: "Vestidos", precio: 0, talles: ["A consultar"], nuevo: true, foto: "RC465.jpg",
     fotosExtra: ["RC465-atras.jpg"],
